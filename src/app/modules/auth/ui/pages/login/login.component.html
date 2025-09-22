@@ -1,0 +1,43 @@
+<div class="wave-container">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,100 C300,200 900,0 1200,100 V200 H0 Z"></path>
+  </svg>
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,120 C400,220 800,20 1200,120 V200 H0 Z"></path>
+  </svg>
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,140 C500,240 700,40 1200,140 V200 H0 Z"></path>
+  </svg>
+</div>
+
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="title">Bienvenido</h2>
+    <p class="subtitle">Inicia sesión para continuar</p>
+
+    <div class="p-fluid">
+      <form [formGroup]="loginForm" (ngSubmit)="submit()" class="p-fluid">
+        <div class="p-field">
+          <span class="p-input-icon-left">
+            <i class="pi pi-user"></i>
+            <input pInputText formControlName="email" type="text" placeholder="Usuario" />
+          </span>
+          <small *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" class="p-error">
+            Email inválido
+          </small>
+        </div><br><br>
+        <div class="p-field">
+          <span class="p-input-icon-left">
+            <i class="pi pi-lock"></i>
+            <input pPassword formControlName="password" type="password" placeholder="Contraseña" [feedback]="false" />
+          </span>
+          <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="p-error">
+            Contraseña inválida
+          </small>
+        </div>
+        <br><br>
+        <button pButton type="submit" label="Ingresar" icon="pi pi-sign-in" [disabled]="loading"></button>
+      </form>
+    </div>
+  </div>
+</div>

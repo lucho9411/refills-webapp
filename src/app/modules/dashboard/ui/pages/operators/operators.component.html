@@ -1,0 +1,156 @@
+<div class="operators-wrapper">
+  <div class="operators-header">
+    <h2>Gestión de Operadores</h2>
+    <div class="header-actions">
+      <button 
+        pButton 
+        label="Nuevo Operador" 
+        icon="pi pi-plus" 
+        class="p-button-success"
+        (click)="openNew()">
+      </button>
+  
+      <button
+        pButton 
+        label="Exportar CSV" 
+        icon="pi pi-download" 
+        (click)="downloadCsv()">
+      </button>
+    </div>
+  </div>
+  
+    <!-- Tabla de Operadores -->
+    <p-table 
+      #dt
+      [value]="operators.data || []" 
+      [paginator]="true" 
+      [rows]="5" 
+      [responsiveLayout]="'scroll'"
+      [globalFilterFields]="['code', 'name', 'description']">
+  
+      <ng-template pTemplate="caption">
+        <div class="table-header">
+          <span class="p-input-icon-left">
+            <i class="pi pi-search"></i>
+            <input 
+            pInputText 
+            type="text" 
+            (input)="onGlobalFilter($event, dt)" 
+            placeholder="Buscar..." />
+          </span>
+        </div>
+      </ng-template>
+  
+      <ng-template pTemplate="header">
+        <tr>
+          <th>ID</th>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Imagen</th>
+          <th>Descripción</th>
+          <th style="width:120px">Acciones</th>
+        </tr>
+      </ng-template>
+  
+      <ng-template pTemplate="body" let-operator>
+        <tr>
+          <td>{{ operator.id }}</td>
+          <td>{{ operator.code }}</td>
+          <td>{{ operator.name }}</td>
+          <td>
+            <img [src]="operator.image" alt="operator" class="operator-img" />
+          </td>
+          <td>{{ operator.description }}</td>
+          <td>
+            <button 
+              pButton 
+              icon="pi pi-pencil" 
+              class="p-button-rounded p-button-warning p-mr-2"
+              pTooltip="Editar"
+              (click)="editOperator(operator)">
+            </button>
+            <button
+              pButton
+              icon="pi pi-image"
+              class="p-button-rounded p-button-info"
+              pTooltip="Asignar Imagen"
+              (click)="openImageDialog(operator)"
+            ></button>
+            <!--<button 
+              pButton 
+              icon="pi pi-trash" 
+              class="p-button-rounded p-button-danger"
+              (click)="deleteOperator(operator)">
+            </button>-->
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  
+    <p-dialog 
+      [(visible)]="operatorDialog" 
+      [modal]="true" 
+      [style]="{width: '400px'}" 
+      header="{{ selectedOperator?.id ? 'Editar Operador' : 'Nuevo Operador' }}" 
+      [closable]="false">
+  
+      <form [formGroup]="operatorForm">
+        <div class="p-fluid">
+          <div class="p-field">
+            <label for="code">Código <b class="required">*</b></label>
+            <input id="code" type="text" pInputText formControlName="code"/>
+          </div>
+  
+          <div class="p-field">
+            <label for="name">Nombre <b class="required">*</b></label>
+            <input id="name" type="text" pInputText formControlName="name"/>
+          </div>
+  
+          <div class="p-field">
+            <label for="description">Descripción</label>
+            <textarea
+              id="description"
+              pInputTextarea
+              rows="3"
+              formControlName="description"
+            ></textarea>
+          </div>
+        </div>
+      </form>
+  
+      <ng-template pTemplate="footer">
+        <button pButton label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        <button pButton label="Guardar" icon="pi pi-check" (click)="saveOperator()" [disabled]="operatorForm.invalid"></button>
+      </ng-template>
+    </p-dialog>
+
+    <p-dialog 
+      [(visible)]="operatorImgDialog" 
+      [modal]="true" 
+      [style]="{width: '400px'}" 
+      header="Asignar imagen al operador" 
+      [closable]="false">
+  
+      <p-fileUpload
+        name="file"
+        mode="advanced"
+        [customUpload]="true"
+        accept="image/*"
+        maxFileSize="2000000"
+        chooseLabel="Seleccionar"
+        uploadLabel="Subir"
+        cancelLabel="Cancelar"
+        (uploadHandler)="onUpload($event)"
+      >
+        <ng-template pTemplate="content">
+          <div class="upload-instructions">
+            <p>Arrastra y suelta la imagen aquí o selecciona desde tu dispositivo</p>
+          </div>
+        </ng-template>
+      </p-fileUpload>
+  
+      <ng-template pTemplate="footer">
+        <button pButton label="Cerrar" icon="pi pi-times" (click)="operatorImgDialog=false"></button>
+      </ng-template>
+    </p-dialog>
+  </div>

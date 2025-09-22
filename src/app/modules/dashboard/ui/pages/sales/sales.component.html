@@ -1,0 +1,107 @@
+<div class="recargas-wrapper">
+    <h2>Venta de Recargas</h2><br>
+  
+    <div class="recargas-container">
+      <!-- Formulario -->
+      <div class="recargas-form">
+        <form [formGroup]="recargaForm" class="p-fluid" (ngSubmit)="onSubmit()">
+          <div class="p-field">
+            <label for="operator">Operador <b class="required">*</b></label>
+            <p-dropdown 
+              [options]="operators!.data"
+              optionLabel="name"
+              [showClear]="true"
+              formControlName="operator"
+              placeholder="Seleccione un operador">
+                  <ng-template let-selectedItem pTemplate="selectedItem">
+                      <div class="flex align-items-center gap-2" *ngIf="selectedItem">
+                          <img 
+                              src="{{selectedItem.image || ''}}"
+                              [class]="'flag flag-' + selectedItem.code.toLowerCase()"
+                              style="width: 18px" />
+                          <div>{{ selectedItem.name }}</div>
+                      </div>
+                  </ng-template>
+                  <ng-template let-operator pTemplate="item">
+                      <div class="flex align-items-center gap-2">
+                          <img 
+                              src="{{ operator.image || '' }}"
+                              [class]="'flag flag-' + operator.code.toLowerCase()" 
+                              style="width: 18px" />
+                          <div>{{ operator.name }}</div>
+                      </div>
+                  </ng-template>
+          </p-dropdown>
+          </div>
+
+          <div class="p-field">
+            <label for="phone">Número de Teléfono <b class="required">*</b></label>
+            <p-inputMask 
+              id="phone"
+              mask="(999) 999-9999" 
+              formControlName="phone"
+              placeholder="(999) 999-9999"/>
+          </div>
+  
+          <div class="p-field">
+            <label for="amount">Monto <b class="required">*</b></label>
+            <p-inputNumber 
+                formControlName="price" 
+                [min]="1000" 
+                [max]="100000" 
+                [showButtons]="true"
+                mode="decimal"
+                [step]="1000"
+                prefix="$">
+                </p-inputNumber>
+          </div>
+
+          <div class="p-field">
+            <label for="description">Detalle</label>
+            <textarea
+              id="description"
+              pInputTextarea
+              rows="3"
+              formControlName="description"
+            ></textarea>
+          </div>
+  
+          <div class="actions">
+            <button
+              pButton
+              type="submit"
+              label="Procesar Recarga"
+              icon="pi pi-check"
+              [disabled]="recargaForm.invalid || loading"
+            ></button>
+            <button
+              pButton
+              type="button"
+              label="Limpiar"
+              icon="pi pi-refresh"
+              class="p-button-secondary"
+              (click)="recargaForm.reset()"
+            ></button>
+          </div>
+        </form>
+      </div>
+  
+      <!-- Resumen -->
+      <div class="recargas-summary">
+        <p-card>
+          <ng-template pTemplate="header"><br>
+            <h3>Resumen de Recarga</h3>
+          </ng-template>
+          <div *ngIf="recargaForm.value.phone; else empty">
+            <p><b>Teléfono:</b> {{ recargaForm.value.phone }}</p>
+            <p><b>Operador:</b> {{ recargaForm.value.operator?.name }}</p>
+            <p><b>Monto:</b> {{ recargaForm.value.price | currency: 'COP' }}</p>
+            <p><b>Descripción:</b> {{ recargaForm.value.description }}</p>
+          </div>
+          <ng-template #empty>
+            <p class="placeholder">Complete el formulario para ver el resumen aquí</p>
+          </ng-template>
+        </p-card>
+      </div>
+    </div>
+  </div>

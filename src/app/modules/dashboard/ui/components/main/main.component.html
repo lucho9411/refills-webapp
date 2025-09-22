@@ -1,0 +1,14 @@
+<div class="layout-wrapper">
+  <!-- Topbar -->
+  <refills-webapp-topbar (toggleSidebar)="toggleSidebar()"></refills-webapp-topbar>
+
+  <div class="layout-content">
+    <!-- Sidebar -->
+    <refills-webapp-sidebar [collapsed]="sidebarCollapsed"></refills-webapp-sidebar>
+
+    <!-- Contenido -->
+    <div class="layout-main">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

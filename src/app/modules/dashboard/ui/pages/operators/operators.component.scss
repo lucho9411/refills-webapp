@@ -1,0 +1,68 @@
+.operators-wrapper {
+    padding: 1.5rem;
+    background: rgba(30, 41, 59, 0.9) !important;
+    color: #fff;
+  
+    .operators-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    
+      h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #fff;
+      }
+    
+      .header-actions {
+        display: flex;
+        gap: 0.75rem; // espacio entre los botones
+      }
+    }
+  
+    .table-header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0.5rem;
+    }
+  
+    .operator-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-color);
+    }
+  }
+
+  .p-field {
+    margin-bottom: 1rem;
+  
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+  
+    input[pInputText],
+    textarea[pInputTextarea] {
+      width: 100%;
+    }
+  }
+
+  .required {
+    color: red;
+  }
+
+  ::ng-deep .p-fileupload .p-fileupload-buttonbar {
+    display: flex;
+    justify-content: space-between; // reparte el espacio
+    gap: 0.5rem; // espacio entre botones
+    flex-wrap: wrap; // que se acomoden si la pantalla es pequeña
+  }
+  
+  ::ng-deep .p-fileupload .p-button {
+    flex: 1; // que todos tengan el mismo ancho
+    min-width: 100px;
+  }
